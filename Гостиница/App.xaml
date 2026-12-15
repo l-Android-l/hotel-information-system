@@ -9,9 +9,9 @@
                 <ResourceDictionary Source="Resources/Styles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
 
-            <SolidColorBrush x:Key="PrimaryBrush" Color="#3B82F6"/>
-            <SolidColorBrush x:Key="BackgroundBrush" Color="#F8FAFC"/>
-            <SolidColorBrush x:Key="HeaderBrush" Color="#FFFFFF"/>
+            <SolidColorBrush x:Key="PrimaryBrush" Color="#2D6CDF"/>
+            <SolidColorBrush x:Key="BackgroundBrush" Color="#F5F7FA"/>
+            <SolidColorBrush x:Key="HeaderBrush" Color="#23395B"/>
         </ResourceDictionary>
     </Application.Resources>
 </Application>
