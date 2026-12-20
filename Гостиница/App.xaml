@@ -10,8 +10,24 @@
             </ResourceDictionary.MergedDictionaries>
 
             <SolidColorBrush x:Key="PrimaryBrush" Color="#2D6CDF"/>
-            <SolidColorBrush x:Key="BackgroundBrush" Color="#F5F7FA"/>
-            <SolidColorBrush x:Key="HeaderBrush" Color="#23395B"/>
+            <SolidColorBrush x:Key="BackgroundBrush" Color="#F4F6FA"/>
+            <SolidColorBrush x:Key="PanelBrush" Color="#FFFFFF"/>
+            <SolidColorBrush x:Key="HeaderBrush" Color="#16233A"/>
+            <SolidColorBrush x:Key="AccentBrush" Color="#38B6FF"/>
+            <SolidColorBrush x:Key="CardBorderBrush" Color="#E2E8F0"/>
+            <SolidColorBrush x:Key="MutedBrush" Color="#6B7280"/>
+            <SolidColorBrush x:Key="SubtleBrush" Color="#F1F4F9"/>
+
+            <SolidColorBrush x:Key="SidebarBrush" Color="#0E1626"/>
+            <SolidColorBrush x:Key="SidebarActiveBrush" Color="#1C2A44"/>
+            <SolidColorBrush x:Key="SidebarTextBrush" Color="#E8EEF9"/>
+            <SolidColorBrush x:Key="SidebarMutedBrush" Color="#8FA3BF"/>
+            <SolidColorBrush x:Key="SuccessBrush" Color="#0E9F6E"/>
+            <SolidColorBrush x:Key="WarningBrush" Color="#C27803"/>
+            <SolidColorBrush x:Key="DangerBrush" Color="#DC2626"/>
+            <SolidColorBrush x:Key="SoftDangerBrush" Color="#FEF2F2"/>
+            <SolidColorBrush x:Key="SoftSuccessBrush" Color="#ECFDF5"/>
+            <SolidColorBrush x:Key="SoftWarningBrush" Color="#FFF7ED"/>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

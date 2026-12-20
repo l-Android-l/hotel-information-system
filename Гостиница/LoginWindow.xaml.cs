@@ -1,6 +1,8 @@
 using System;
+using System.Data.Entity;
 using System.Linq;
 using System.Windows;
+using System.Windows.Input;
 
 namespace Гостиница
 {
@@ -9,43 +11,112 @@ namespace Гостиница
         public LoginWindow()
         {
             InitializeComponent();
+            Loaded += (s, e) => LoginBox.Focus();
+        }
+
+        private void Window_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            if (e.ButtonState == MouseButtonState.Pressed) DragMove();
+        }
+
+        private void PassBox_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter) Login_Click(sender, e);
+        }
+
+        private void ShowError(string text)
+        {
+            ErrorText.Text = text;
+            ErrorText.Visibility = Visibility.Visible;
         }
 
         private void Login_Click(object sender, RoutedEventArgs e)
         {
-            string login = LoginBox.Text.Trim();
-            string pass = PassBox.Password;
+            ErrorText.Visibility = Visibility.Collapsed;
 
-            using (var db = new ТестEntities())
+            string login = (LoginBox.Text ?? "").Trim();
+            string pass = PassBox.Password ?? "";
+
+            if (login.Length == 0)
             {
-                // Подключаем навигационные свойства Должности для проверки роли
-                var user = db.Сотрудники.Include("Должности").FirstOrDefault(u => u.Login == login);
-                if (user == null)
-                {
-                    MessageBox.Show("Пользователь не найден");
-                    return;
-                }
+                ShowError("Введите логин.");
+                LoginBox.Focus();
+                return;
+            }
+            if (pass.Length == 0)
+            {
+                ShowError("Введите пароль.");
+                PassBox.Focus();
+                return;
+            }
 
-                // Для простоты сравниваем хеш как строку, если PasswordHash пустой — принять любой
-                bool ok = true;
-                if (user.PasswordHash != null && user.PasswordHash.Length > 0)
+            try
+            {
+                using (var db = new ТестEntities())
                 {
-                    var providedHash = System.Text.Encoding.UTF8.GetBytes(pass);
-                    ok = user.PasswordHash.SequenceEqual(providedHash);
-                }
+                    var user = db.Сотрудники.Include("Должности").FirstOrDefault(u => u.Login == login);
+                    if (user == null)
+                    {
+                        ShowError("Пользователь с таким логином не найден.");
+                        return;
+                    }
+                    if (user.FireDate.HasValue)
+                    {
+                        ShowError("Учётная запись сотрудника закрыта (сотрудник уволен). Обратитесь к администратору.");
+                        return;
+                    }
 
-                if (!ok)
-                {
-                    MessageBox.Show("Неверный пароль");
-                    return;
-                }
+                    if (!PasswordHasher.Verify(user.PasswordHash, pass))
+                    {
+                        ShowError("Неверный пароль. Проверьте раскладку клавиатуры и Caps Lock.");
+                        PassBox.SelectAll();
+                        PassBox.Focus();
+                        return;
+                    }
 
-                // Открываем главное окно с учетом роли — простая модель: если ФИО содержит "admin" — админ
-                Service main = new Service();
-                // Передаём текущего пользователя в главное окно через Tag
-                main.Tag = user; // сохраняем ссылку на пользователя
-                main.Show();
-                this.Close();
+                    // Старые пароли (UTF-8-байты) при успешном входе автоматически обновляются на SHA-256.
+                    if (PasswordHasher.IsLegacy(user.PasswordHash))
+                    {
+                        try
+                        {
+                            user.PasswordHash = PasswordHasher.Hash(pass);
+                            db.AuditUser = user.ФИО;
+                            db.CurrentUserId = user.Id;
+                            db.SaveChanges();
+                        }
+                        catch
+                        {
+                            // Не блокируем вход, если обновление хеша не удалось.
+                        }
+                    }
+
+                    // Фиксируем факт входа в журнале действий.
+                    AuditWriter.Write(db, "Сотрудники", user.Id.ToString(), "LOGIN", user.ФИО,
+                        "Вход в систему: " + login + " · роль: " + Access.Title(Access.Parse(ReadRoleCode(db, user.PositionId))));
+
+                    var main = new Service();
+                    main.Tag = user;
+                    main.Show();
+                    Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                ShowError("Не удалось подключиться к базе данных: " + ex.Message);
+            }
+        }
+
+        private static string ReadRoleCode(ТестEntities db, int? positionId)
+        {
+            try
+            {
+                if (!positionId.HasValue) return "";
+                return db.Database.SqlQuery<string>(
+                    "SELECT ISNULL(RoleCode, N'') FROM dbo.Должности WHERE Id = @p0", positionId.Value).FirstOrDefault() ?? "";
+            }
+            catch
+            {
+                return "";
             }
         }
 

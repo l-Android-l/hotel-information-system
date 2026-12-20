@@ -46,6 +46,11 @@
     <Reference Include="MaterialDesignThemes.Wpf, Version=5.3.2.0, Culture=neutral, PublicKeyToken=df2a72020bd7962a, processorArchitecture=MSIL">
       <HintPath>..\packages\MaterialDesignThemes.5.3.2\lib\net462\MaterialDesignThemes.Wpf.dll</HintPath>
     </Reference>
+    <Reference Include="PdfSharp, Version=1.50.5147.0, Culture=neutral, PublicKeyToken=f94615aa0424f9eb, processorArchitecture=MSIL">
+      <HintPath>lib\PdfSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression" />
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Data" />
@@ -70,9 +75,22 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="Access.cs" />
+    <Compile Include="Audit.cs" />
+    <Compile Include="BookingWindow.xaml.cs">
+      <DependentUpon>BookingWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Converters.cs" />
     <Compile Include="Dob Obsl.xaml.cs">
       <DependentUpon>Dob Obsl.xaml</DependentUpon>
     </Compile>
+    <Compile Include="GuestWindow.xaml.cs">
+      <DependentUpon>GuestWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="HotelData.cs" />
+    <Compile Include="PdfReport.cs" />
+    <Compile Include="Reports.cs" />
+    <Compile Include="XlsxWriter.cs" />
     <Compile Include="KomnataWindow.xaml.cs">
       <DependentUpon>KomnataWindow.xaml</DependentUpon>
     </Compile>
@@ -136,6 +154,12 @@
     <Compile Include="ТипыОбслуживания.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Page Include="BookingWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="GuestWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Dob Obsl.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>

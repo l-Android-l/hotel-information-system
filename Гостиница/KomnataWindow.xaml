@@ -1,153 +1,150 @@
 <Window x:Class="Гостиница.KomnataWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:Гостиница"
-        mc:Ignorable="d"
-        Title="Комната" Height="620" Width="580" WindowStartupLocation="CenterScreen"
-        Background="{DynamicResource BackgroundBrush}" Foreground="{DynamicResource HeaderBrush}">
+        Title="Номер" Height="640" Width="520" WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize" Background="{DynamicResource BackgroundBrush}" Foreground="{DynamicResource HeaderBrush}"
+        FontFamily="Segoe UI" FontSize="13">
     <Window.Resources>
-        <Style TargetType="ComboBox">
+        <Style x:Key="Field" TargetType="TextBox">
+            <Setter Property="Height" Value="36"/>
             <Setter Property="Background" Value="{DynamicResource PanelBrush}"/>
-            <Setter Property="BorderBrush" Value="#CBD5E1"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Padding" Value="12,6"/>
-            <Setter Property="FontSize" Value="13"/>
             <Setter Property="Foreground" Value="{DynamicResource HeaderBrush}"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="HorizontalContentAlignment" Value="Left"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="ComboBox">
-                        <Grid SnapsToDevicePixels="true">
-                            <ToggleButton x:Name="ToggleButton" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}" Grid.ColumnSpan="2" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" ClickMode="Press">
-                                <ToggleButton.Template>
-                                    <ControlTemplate TargetType="ToggleButton">
-                                        <Border x:Name="templateRoot" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" SnapsToDevicePixels="true">
-                                            <Grid HorizontalAlignment="Right" Width="30">
-                                                <Path x:Name="arrow" Data="M0,0 L3.5,4.5 L7,0 Z" Fill="#64748B" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                            </Grid>
-                                        </Border>
-                                        <ControlTemplate.Triggers>
-                                            <Trigger Property="IsMouseOver" Value="true">
-                                                <Setter TargetName="templateRoot" Property="BorderBrush" Value="#94A3B8"/>
-                                            </Trigger>
-                                            <Trigger Property="IsChecked" Value="true">
-                                                <Setter TargetName="templateRoot" Property="BorderBrush" Value="#3B82F6"/>
-                                            </Trigger>
-                                        </ControlTemplate.Triggers>
-                                    </ControlTemplate>
-                                </ToggleButton.Template>
-                            </ToggleButton>
-                            <ContentPresenter ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}" Content="{TemplateBinding SelectionBoxItem}" ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" IsHitTestVisible="false" Margin="{TemplateBinding Padding}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalAlignment}"/>
-                            <Popup x:Name="PART_Popup" AllowsTransparency="true" Grid.ColumnSpan="2" Placement="Bottom" Margin="1" IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}" PopupAnimation="Slide">
-                                <Border x:Name="DropDownBorder" Background="{DynamicResource PanelBrush}" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="6" MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}" MaxHeight="{Binding MaxDropDownHeight, RelativeSource={RelativeSource TemplatedParent}}" Margin="0,2,0,0">
-                                    <Border.Effect>
-                                        <DropShadowEffect BlurRadius="6" Color="Black" Opacity="0.1" ShadowDepth="2"/>
-                                    </Border.Effect>
-                                    <ScrollViewer x:Name="DropDownScrollViewer" SnapsToDevicePixels="True">
-                                        <ItemsPresenter x:Name="ItemsPresenter" KeyboardNavigation.DirectionalNavigation="Contained"/>
-                                    </ScrollViewer>
-                                </Border>
-                            </Popup>
-                        </Grid>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-        <Style TargetType="TextBox">
-            <Setter Property="Background" Value="{DynamicResource PanelBrush}"/>
-            <Setter Property="BorderBrush" Value="#CBD5E1"/>
+            <Setter Property="CaretBrush" Value="{DynamicResource HeaderBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="FontSize" Value="13"/>
+        </Style>
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Foreground" Value="{DynamicResource MutedBrush}"/>
+            <Setter Property="Margin" Value="0,0,0,4"/>
+        </Style>
+        <Style x:Key="StepBtn" TargetType="Button">
+            <Setter Property="Width" Value="36"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="{DynamicResource SubtleBrush}"/>
             <Setter Property="Foreground" Value="{DynamicResource HeaderBrush}"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Template">
                 <Setter.Value>
-                    <ControlTemplate TargetType="TextBox">
-                        <Border x:Name="border" CornerRadius="6" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="True">
-                            <ScrollViewer x:Name="PART_ContentHost" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
         </Style>
-        <Style TargetType="PasswordBox">
-            <Setter Property="Background" Value="{DynamicResource PanelBrush}"/>
-            <Setter Property="BorderBrush" Value="#CBD5E1"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Padding" Value="10,6"/>
+        <Style x:Key="DlgButton" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
             <Setter Property="FontSize" Value="13"/>
-            <Setter Property="Foreground" Value="{DynamicResource HeaderBrush}"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="16,8"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="MinWidth" Value="120"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Template">
                 <Setter.Value>
-                    <ControlTemplate TargetType="PasswordBox">
-                        <Border x:Name="border" CornerRadius="6" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="True">
-                            <ScrollViewer x:Name="PART_ContentHost" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
         </Style>
-        <Style TargetType="DatePicker">
-            <Setter Property="Background" Value="{DynamicResource PanelBrush}"/>
-            <Setter Property="BorderBrush" Value="#CBD5E1"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Padding" Value="10,6"/>
+        <Style x:Key="Combo" TargetType="ComboBox">
+            <Setter Property="Height" Value="36"/>
             <Setter Property="FontSize" Value="13"/>
             <Setter Property="Foreground" Value="{DynamicResource HeaderBrush}"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Background" Value="{DynamicResource PanelBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
         </Style>
     </Window.Resources>
-    <Grid Margin="16">
+
+    <Grid Margin="26,22">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <Border Background="{DynamicResource PrimaryBrush}" CornerRadius="8" Padding="16,12" Grid.Row="0" Margin="0,0,0,16">
-            <TextBlock Text="🏨 Редактирование комнаты" Foreground="White" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" />
-        </Border>
-
-        <TextBlock Text="Номер комнаты" Grid.Row="1" FontWeight="SemiBold" Margin="0,0,0,6" />
-        <TextBox x:Name="RoomNumberBox" Grid.Row="2" Height="36" Margin="0,0,0,16"/>
-
-        <TextBlock Text="Этаж" Grid.Row="3" FontWeight="SemiBold" Margin="0,0,0,6" />
-        <StackPanel Grid.Row="4" Orientation="Horizontal" Margin="0,0,0,16">
-            <Button x:Name="FloorDecButton" Content="-" Width="36" Height="36" FontSize="14" Click="FloorDec_Click" Background="#EF4444" Margin="0,0,8,0"/>
-            <TextBox x:Name="FloorBox" Height="36" Margin="0,0,8,0" />
-            <Button x:Name="FloorIncButton" Content="+" Width="36" Height="36" FontSize="14" Click="FloorInc_Click" Background="#10B981"/>
+        <StackPanel Grid.Row="0" Margin="0,0,0,18">
+            <TextBlock x:Name="TitleText" Text="Новый номер" FontSize="20" FontWeight="SemiBold"/>
+            <TextBlock x:Name="SubtitleText" Text="Параметры номера, статус и стоимость ночи" FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="0,3,0,0"/>
         </StackPanel>
 
-        <TextBlock Text="Статус" Grid.Row="5" FontWeight="SemiBold" Margin="0,0,0,6" />
-        <ComboBox x:Name="StatusBox" Grid.Row="6" Height="36" Margin="0,0,0,16"/>
+        <Grid Grid.Row="1" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="14"/>
+                <ColumnDefinition Width="150"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="НОМЕР" Style="{StaticResource FieldLabel}"/>
+                <TextBox x:Name="RoomNumberBox" Style="{StaticResource Field}"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="ЭТАЖ" Style="{StaticResource FieldLabel}"/>
+                <StackPanel Orientation="Horizontal">
+                    <Button x:Name="FloorDecButton" Content="−" Style="{StaticResource StepBtn}" Click="FloorDec_Click"/>
+                    <TextBox x:Name="FloorBox" Style="{StaticResource Field}" Width="56" TextAlignment="Center" Margin="6,0"/>
+                    <Button x:Name="FloorIncButton" Content="+" Style="{StaticResource StepBtn}" Click="FloorInc_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
 
-        <TextBlock Text="Вместимость" Grid.Row="7" FontWeight="SemiBold" Margin="0,0,0,6" />
-        <StackPanel Grid.Row="8" Orientation="Horizontal" Margin="0,0,0,16">
-            <Button x:Name="CapDecButton" Content="-" Width="36" Height="36" FontSize="14" Click="CapDec_Click" Background="#EF4444" Margin="0,0,8,0"/>
-            <TextBox x:Name="CapacityBox" Height="36" Margin="0,0,8,0" />
-            <Button x:Name="CapIncButton" Content="+" Width="36" Height="36" FontSize="14" Click="CapInc_Click" Background="#10B981"/>
+        <Grid Grid.Row="2" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="14"/>
+                <ColumnDefinition Width="150"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="СТАТУС" Style="{StaticResource FieldLabel}"/>
+                <ComboBox x:Name="StatusBox" Style="{StaticResource Combo}"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="ВМЕСТИМОСТЬ, ЧЕЛ." Style="{StaticResource FieldLabel}"/>
+                <StackPanel Orientation="Horizontal">
+                    <Button x:Name="CapDecButton" Content="−" Style="{StaticResource StepBtn}" Click="CapDec_Click"/>
+                    <TextBox x:Name="CapacityBox" Style="{StaticResource Field}" Width="56" TextAlignment="Center" Margin="6,0"/>
+                    <Button x:Name="CapIncButton" Content="+" Style="{StaticResource StepBtn}" Click="CapInc_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+
+        <StackPanel Grid.Row="3" Margin="0,0,0,12">
+            <TextBlock Text="ЦЕНА ЗА НОЧЬ, ₽" Style="{StaticResource FieldLabel}"/>
+            <TextBox x:Name="PriceBox" Style="{StaticResource Field}" Width="180" HorizontalAlignment="Left"/>
         </StackPanel>
 
-        <TextBlock Text="Описание" Grid.Row="9" FontWeight="SemiBold" Margin="0,0,0,6" />
-        <TextBox x:Name="DescriptionBox" Grid.Row="10" Height="60" Margin="0,0,0,16"/>
+        <StackPanel Grid.Row="4" Margin="0,0,0,6">
+            <TextBlock Text="ОПИСАНИЕ" Style="{StaticResource FieldLabel}"/>
+            <TextBox x:Name="DescriptionBox" Style="{StaticResource Field}" Height="74" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top"/>
+        </StackPanel>
 
-        <StackPanel Grid.Row="12" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-            <Button Content="Сохранить" Width="160" Height="36" Click="Save_Click" Background="#3B82F6"/>
+        <TextBlock x:Name="ErrorText" Grid.Row="5" Foreground="{DynamicResource DangerBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed"/>
+
+        <StackPanel Grid.Row="8" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Отмена" Click="Cancel_Click" Background="Transparent" Foreground="{DynamicResource MutedBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" Style="{StaticResource DlgButton}" Margin="0,0,10,0"/>
+            <Button Content="Сохранить" Click="Save_Click" Background="{DynamicResource PrimaryBrush}" Style="{StaticResource DlgButton}"/>
         </StackPanel>
     </Grid>
 </Window>

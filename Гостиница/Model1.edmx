@@ -32,6 +32,7 @@
           <Property Name="StatusId" Type="int" Nullable="false" />
           <Property Name="Capacity" Type="int" />
           <Property Name="Description" Type="nvarchar(max)" />
+          <Property Name="PricePerNight" Type="decimal" Precision="10" Scale="2" />
         </EntityType>
         <EntityType Name="Обслуживание">
           <Key>
@@ -246,6 +247,7 @@
           <Property Name="StatusId" Type="Int32" Nullable="false" />
           <Property Name="Capacity" Type="Int32" />
           <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="PricePerNight" Type="Decimal" Precision="10" Scale="2" />
           <NavigationProperty Name="СтатусыКомнат" Relationship="Self.FK_Комнаты_Статусы" FromRole="Комнаты" ToRole="СтатусыКомнат" />
           <NavigationProperty Name="Обслуживание" Relationship="Self.FK_Обслуживание_Комнаты" FromRole="Комнаты" ToRole="Обслуживание" />
           <NavigationProperty Name="Склад" Relationship="Self.FK_Склад_Комнаты" FromRole="Комнаты" ToRole="Склад" />
@@ -474,6 +476,7 @@
                 <ScalarProperty Name="StatusId" ColumnName="StatusId" />
                 <ScalarProperty Name="Capacity" ColumnName="Capacity" />
                 <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="PricePerNight" ColumnName="PricePerNight" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

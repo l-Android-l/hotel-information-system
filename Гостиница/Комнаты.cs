@@ -26,6 +26,7 @@ namespace Гостиница
         public int StatusId { get; set; }
         public Nullable<int> Capacity { get; set; }
         public string Description { get; set; }
+        public Nullable<decimal> PricePerNight { get; set; }
     
         public virtual СтатусыКомнат СтатусыКомнат { get; set; }
         public virtual ICollection<Обслуживание> Обслуживание { get; set; }
