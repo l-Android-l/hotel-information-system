@@ -66,7 +66,7 @@ namespace Гостиница
 
         private void Save_Click(object sender, RoutedEventArgs e)
         {
-            ErrorText.Visibility = Visibility.Collapsed;
+            ErrorText.Text = "";
             string number = (RoomNumberBox.Text ?? "").Trim();
             if (number.Length == 0) { ShowError("Укажите номер комнаты."); RoomNumberBox.Focus(); return; }
             if (number.Length > 10) { ShowError("Номер комнаты — не длиннее 10 символов."); RoomNumberBox.Focus(); return; }

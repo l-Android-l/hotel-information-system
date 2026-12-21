@@ -1,25 +1,20 @@
 <Window x:Class="Гостиница.KomnataWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Номер" Height="640" Width="520" WindowStartupLocation="CenterOwner"
+        Title="Номер" Height="502" Width="520" Icon="app.ico" WindowStartupLocation="CenterOwner"
         ResizeMode="NoResize" Background="{DynamicResource BackgroundBrush}" Foreground="{DynamicResource HeaderBrush}"
         FontFamily="Segoe UI" FontSize="13">
     <Window.Resources>
-        <Style x:Key="Field" TargetType="TextBox">
+        <Style x:Key="Field" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
             <Setter Property="Height" Value="36"/>
-            <Setter Property="Background" Value="{DynamicResource PanelBrush}"/>
-            <Setter Property="Foreground" Value="{DynamicResource HeaderBrush}"/>
-            <Setter Property="CaretBrush" Value="{DynamicResource HeaderBrush}"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Padding" Value="10,6"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="10,0"/>
             <Setter Property="FontSize" Value="13"/>
         </Style>
         <Style x:Key="FieldLabel" TargetType="TextBlock">
             <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Foreground" Value="{DynamicResource MutedBrush}"/>
-            <Setter Property="Margin" Value="0,0,0,4"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
         </Style>
         <Style x:Key="StepBtn" TargetType="Button">
             <Setter Property="Width" Value="36"/>
@@ -34,9 +29,14 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource MutedBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
@@ -45,7 +45,7 @@
             <Setter Property="Foreground" Value="White"/>
             <Setter Property="FontSize" Value="13"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Padding" Value="16,8"/>
+            <Setter Property="Padding" Value="16,0"/>
             <Setter Property="Height" Value="36"/>
             <Setter Property="MinWidth" Value="120"/>
             <Setter Property="Cursor" Value="Hand"/>
@@ -53,22 +53,20 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.86"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
         </Style>
-        <Style x:Key="Combo" TargetType="ComboBox">
+        <Style x:Key="Combo" TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
             <Setter Property="Height" Value="36"/>
-            <Setter Property="FontSize" Value="13"/>
-            <Setter Property="Foreground" Value="{DynamicResource HeaderBrush}"/>
-            <Setter Property="Background" Value="{DynamicResource PanelBrush}"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Padding" Value="10,0"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
         </Style>
     </Window.Resources>
 
@@ -81,11 +79,9 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <StackPanel Grid.Row="0" Margin="0,0,0,18">
+        <StackPanel Grid.Row="0" Margin="0,0,0,16">
             <TextBlock x:Name="TitleText" Text="Новый номер" FontSize="20" FontWeight="SemiBold"/>
             <TextBlock x:Name="SubtitleText" Text="Параметры номера, статус и стоимость ночи" FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="0,3,0,0"/>
         </StackPanel>
@@ -137,12 +133,12 @@
 
         <StackPanel Grid.Row="4" Margin="0,0,0,6">
             <TextBlock Text="ОПИСАНИЕ" Style="{StaticResource FieldLabel}"/>
-            <TextBox x:Name="DescriptionBox" Style="{StaticResource Field}" Height="74" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top"/>
+            <TextBox x:Name="DescriptionBox" Style="{StaticResource Field}" Height="74" Padding="10,6" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top"/>
         </StackPanel>
 
-        <TextBlock x:Name="ErrorText" Grid.Row="5" Foreground="{DynamicResource DangerBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed"/>
+        <TextBlock x:Name="ErrorText" Grid.Row="5" Foreground="{DynamicResource DangerBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6" MinHeight="18" VerticalAlignment="Top"/>
 
-        <StackPanel Grid.Row="8" Orientation="Horizontal" HorizontalAlignment="Right">
+        <StackPanel Grid.Row="6" Orientation="Horizontal" HorizontalAlignment="Right">
             <Button Content="Отмена" Click="Cancel_Click" Background="Transparent" Foreground="{DynamicResource MutedBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" Style="{StaticResource DlgButton}" Margin="0,0,10,0"/>
             <Button Content="Сохранить" Click="Save_Click" Background="{DynamicResource PrimaryBrush}" Style="{StaticResource DlgButton}"/>
         </StackPanel>

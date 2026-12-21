@@ -1,7 +1,7 @@
 <Window x:Class="Гостиница.LoginWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Вход — Гостиница" Height="520" Width="840" WindowStartupLocation="CenterScreen"
+        Title="Вход — Гостиница" Height="520" Width="840" WindowStartupLocation="CenterScreen" Icon="app.ico"
         ResizeMode="NoResize" WindowStyle="None" AllowsTransparency="True" Background="Transparent" Foreground="#16233A"
         FontFamily="Segoe UI" FontSize="13" MouseLeftButtonDown="Window_MouseLeftButtonDown">
     <Window.Resources>
@@ -14,7 +14,7 @@
             <Setter Property="SelectionOpacity" Value="0.35"/>
             <Setter Property="BorderBrush" Value="#E2E8F0"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Padding" Value="12,0,12,0"/>
+            <Setter Property="Padding" Value="8,0,10,0"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="FontSize" Value="13.5"/>
             <Setter Property="Template">
@@ -41,7 +41,7 @@
             <Setter Property="SelectionOpacity" Value="0.35"/>
             <Setter Property="BorderBrush" Value="#E2E8F0"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Padding" Value="12,0,12,0"/>
+            <Setter Property="Padding" Value="8,0,10,0"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="FontSize" Value="13.5"/>
             <Setter Property="Template">
@@ -106,7 +106,7 @@
         </Border.Effect>
         <Grid>
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="330"/>
+                <ColumnDefinition Width="370"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
@@ -148,7 +148,7 @@
                     </StackPanel>
 
                     <StackPanel Grid.Row="2">
-                        <TextBlock Text="Версия 2.0.0" Foreground="#E8EEF9" FontSize="11.5" FontWeight="SemiBold"/>
+                        <TextBlock Text="Версия 2.0.1" Foreground="#E8EEF9" FontSize="11.5" FontWeight="SemiBold"/>
                         <TextBlock Text="WPF · Entity Framework 6 · MS SQL Server" Foreground="#8FA3BF" FontSize="10.5" Margin="0,4,0,0"/>
                     </StackPanel>
                 </Grid>

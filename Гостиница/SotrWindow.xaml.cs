@@ -23,34 +23,56 @@ namespace Гостиница
 
             if (sot != null)
             {
+                TitleText.Text = "Редактирование сотрудника";
+                SubtitleText.Text = "Оставьте пароль пустым, чтобы не менять его";
+                Title = "Сотрудник — редактирование";
                 FioBox.Text = sot.ФИО;
                 PositionBox.SelectedValue = sot.PositionId;
                 LoginBox.Text = sot.Login;
-                // Password hash is not exposed; allow setting a new password
                 HireDateBox.SelectedDate = sot.HireDate;
             }
+            else
+            {
+                TitleText.Text = "Новый сотрудник";
+                SubtitleText.Text = "Логин и пароль для входа в систему";
+                Title = "Сотрудник — добавление";
+            }
+        }
+
+        private void ShowError(string msg)
+        {
+            ErrorText.Text = msg;
         }
 
         private void Save_Click(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(FioBox.Text)) { MessageBox.Show("Введите ФИО"); return; }
-            if (string.IsNullOrWhiteSpace(LoginBox.Text)) { MessageBox.Show("Введите логин"); return; }
+            ErrorText.Text = "";
+            if (string.IsNullOrWhiteSpace(FioBox.Text)) { ShowError("Введите ФИО"); return; }
+            if (string.IsNullOrWhiteSpace(LoginBox.Text)) { ShowError("Введите логин"); return; }
+            if (sot == null && string.IsNullOrEmpty(PassBox.Password)) { ShowError("Введите пароль для нового сотрудника"); return; }
 
-            if (sot == null)
+            try
             {
-                sot = new Сотрудники();
-                db.Сотрудники.Add(sot);
+                if (sot == null)
+                {
+                    sot = new Сотрудники();
+                    db.Сотрудники.Add(sot);
+                }
+
+                sot.ФИО = FioBox.Text.Trim();
+                sot.PositionId = PositionBox.SelectedValue != null ? (int?)PositionBox.SelectedValue : null;
+                sot.Login = LoginBox.Text.Trim();
+                if (!string.IsNullOrEmpty(PassBox.Password)) sot.PasswordHash = PasswordHasher.Hash(PassBox.Password);
+                sot.HireDate = HireDateBox.SelectedDate ?? DateTime.Now;
+
+                db.SaveChanges();
+                if (main != null) main.LoadData();
+                this.Close();
             }
-
-            sot.ФИО = FioBox.Text;
-            sot.PositionId = PositionBox.SelectedValue != null ? (int?)PositionBox.SelectedValue : null;
-            sot.Login = LoginBox.Text;
-            if (!string.IsNullOrEmpty(PassBox.Password)) sot.PasswordHash = System.Text.Encoding.UTF8.GetBytes(PassBox.Password);
-            sot.HireDate = HireDateBox.SelectedDate ?? DateTime.Now;
-
-            db.SaveChanges();
-            main.LoadData();
-            this.Close();
+            catch (Exception ex)
+            {
+                ShowError("Не удалось сохранить: " + ex.Message);
+            }
         }
     }
 }

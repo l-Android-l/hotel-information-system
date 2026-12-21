@@ -253,6 +253,67 @@ WHERE RoomId = @p0 AND Id <> @p1 AND Status IN (N'booked', N'active')
             return count > 0;
         }
 
+        /// <summary>
+        /// Автоматически закрывает проживания, срок выезда которых наступил (CheckOutDate &lt;= сегодня),
+        /// и приводит статусы номеров в соответствие с бронями: «Занят» → «Уборка» после выезда,
+        /// «Свободен» ↔ «Забронирован» по броням с наступившей датой заезда.
+        /// Возвращает количество закрытых проживаний.
+        /// </summary>
+        public static int CloseExpiredStays(ТестEntities db, DateTime? today = null)
+        {
+            DateTime day = (today ?? DateTime.Today).Date;
+
+            var roomIds = db.Database.SqlQuery<int>(
+                "SELECT DISTINCT RoomId FROM dbo.Брони WHERE Status = N'active' AND CheckOutDate <= @p0", day).ToList();
+
+            int closed = 0;
+            if (roomIds.Count > 0)
+            {
+                closed = db.Database.ExecuteSqlCommand(
+                    "UPDATE dbo.Брони SET Status = N'closed' WHERE Status = N'active' AND CheckOutDate <= @p0", day);
+
+                foreach (int roomId in roomIds)
+                {
+                    db.Database.ExecuteSqlCommand(@"
+UPDATE dbo.Комнаты SET StatusId = 3
+WHERE Id = @p0 AND StatusId = 2
+  AND NOT EXISTS (SELECT 1 FROM dbo.Брони WHERE RoomId = @p0 AND Status = N'active')", roomId);
+                }
+            }
+
+            // Номера, свободные или забронированные, но с наступившей датой заезда по брони.
+            db.Database.ExecuteSqlCommand(@"
+UPDATE r SET StatusId = 5
+FROM dbo.Комнаты r
+WHERE r.StatusId = 1
+  AND EXISTS (SELECT 1 FROM dbo.Брони b WHERE b.RoomId = r.Id AND b.Status = N'booked' AND b.CheckInDate <= @p0)", day);
+            db.Database.ExecuteSqlCommand(@"
+UPDATE r SET StatusId = 1
+FROM dbo.Комнаты r
+WHERE r.StatusId = 5
+  AND NOT EXISTS (SELECT 1 FROM dbo.Брони b WHERE b.RoomId = r.Id AND b.Status = N'booked' AND b.CheckInDate <= @p0)", day);
+
+            return closed;
+        }
+
+        /// <summary>Пересчитывает статус номера (Занят/Забронирован/Свободен) после переноса брони.</summary>
+        public static void RefreshRoomStatus(ТестEntities db, int roomId)
+        {
+            db.Database.ExecuteSqlCommand(@"
+DECLARE @st INT = (SELECT StatusId FROM dbo.Комнаты WHERE Id = @p0);
+IF @st IN (2, 5)
+BEGIN
+    IF EXISTS (SELECT 1 FROM dbo.Брони WHERE RoomId = @p0 AND Status = N'active')
+        UPDATE dbo.Комнаты SET StatusId = 2 WHERE Id = @p0;
+    ELSE IF @st = 2
+        UPDATE dbo.Комнаты SET StatusId = 3 WHERE Id = @p0;
+    ELSE IF EXISTS (SELECT 1 FROM dbo.Брони WHERE RoomId = @p0 AND Status = N'booked' AND CheckInDate <= CAST(GETDATE() AS DATE))
+        UPDATE dbo.Комнаты SET StatusId = 5 WHERE Id = @p0;
+    ELSE
+        UPDATE dbo.Комнаты SET StatusId = 1 WHERE Id = @p0;
+END", roomId);
+        }
+
         public static string CsvEscape(string value)
         {
             if (value == null) return "";

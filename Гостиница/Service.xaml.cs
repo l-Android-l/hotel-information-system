@@ -40,6 +40,8 @@ namespace Гостиница
         private List<RoomReportRow> reportRows = new List<RoomReportRow>();
         private ReportSummary reportSummary;
         private DispatcherTimer toastTimer;
+        private bool sidebarCollapsed;
+        private bool hasMainNav = true, hasAnalyticsNav = true, hasSystemNav = true;
 
         public Service()
         {
@@ -79,7 +81,7 @@ namespace Гостиница
             UserRoleText.Text = Access.Title(role);
             ApplyAccess();
             TodayText.Text = Capitalize(DateTime.Now.ToString("dddd, d MMMM", CultureInfo.GetCultureInfo("ru-RU")));
-            AboutText.Text = "ИС «Гостиница» · версия 2.0.0 · WPF, Entity Framework 6, MS SQL Server";
+            AboutText.Text = "ИС «Гостиница» · версия 2.0.1 · WPF, Entity Framework 6, MS SQL Server";
             loaded = true;
 
             LoadData();
@@ -142,11 +144,48 @@ namespace Гостиница
 
         private void ApplyAccess()
         {
+            bool main = false, analytics = false, system = false;
             foreach (var pair in NavButtons())
             {
                 bool visible = Access.CanSee(role, pair.Key);
                 pair.Value.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
+                if (!visible) continue;
+                if (pair.Key == "reports" || pair.Key == "audit") analytics = true;
+                else if (pair.Key == "settings") system = true;
+                else main = true;
             }
+            hasMainNav = main;
+            hasAnalyticsNav = analytics;
+            hasSystemNav = system;
+            UpdateNavHeaders();
+        }
+
+        /// <summary>Заголовки групп скрываются, если все пункты группы недоступны роли (и в свёрнутом меню).</summary>
+        private void UpdateNavHeaders()
+        {
+            NavGroupMain.Visibility = (!sidebarCollapsed && hasMainNav) ? Visibility.Visible : Visibility.Collapsed;
+            NavGroupAnalytics.Visibility = (!sidebarCollapsed && hasAnalyticsNav) ? Visibility.Visible : Visibility.Collapsed;
+            NavGroupSystem.Visibility = (!sidebarCollapsed && hasSystemNav) ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        private void ToggleSidebar_Click(object sender, RoutedEventArgs e)
+        {
+            SetSidebarCollapsed(!sidebarCollapsed);
+        }
+
+        /// <summary>Сворачивает боковое меню до полосы с одними иконками или разворачивает обратно.</summary>
+        private void SetSidebarCollapsed(bool collapsed)
+        {
+            sidebarCollapsed = collapsed;
+            SidebarColumn.Width = new GridLength(collapsed ? 68 : 228);
+            BrandExpanded.Visibility = collapsed ? Visibility.Collapsed : Visibility.Visible;
+            BrandCollapsed.Visibility = collapsed ? Visibility.Visible : Visibility.Collapsed;
+            UserInfoPanel.Visibility = collapsed ? Visibility.Collapsed : Visibility.Visible;
+            UserAvatarColumn.Width = collapsed ? new GridLength(1, GridUnitType.Star) : new GridLength(34);
+            SidebarFooter.Margin = collapsed ? new Thickness(10, 12, 10, 10) : new Thickness(14, 12, 14, 10);
+            SidebarFooter.Padding = collapsed ? new Thickness(0, 10, 0, 10) : new Thickness(8, 12, 8, 8);
+            foreach (var pair in NavButtons()) Nav.SetCollapsed(pair.Value, collapsed);
+            UpdateNavHeaders();
         }
 
         private void Nav_Checked(object sender, RoutedEventArgs e)
@@ -261,6 +300,7 @@ namespace Гостиница
         {
             try
             {
+                HotelData.CloseExpiredStays(db);
                 all = db.Обслуживание.Include("ТипыОбслуживания").Include("Сотрудники").ToList();
                 KOM = db.Комнаты.Include("СтатусыКомнат").ToList();
                 SKL = db.Склад.Include("Состояния").ToList();

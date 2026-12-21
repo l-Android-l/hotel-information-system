@@ -23,12 +23,23 @@ namespace Гостиница
             this.db = db;
             this.existing = booking;
 
+            // Перед подбором номера закрываем просроченные проживания, чтобы занятые номера были свободны.
+            HotelData.CloseExpiredStays(db);
+
             var guests = HotelData.GetGuests(db, "");
             GuestBox.ItemsSource = guests;
 
             rooms = db.Комнаты.Include("СтатусыКомнат").ToList();
             var options = rooms
-                .Where(r => r.СтатусыКомнат == null || r.СтатусыКомнат.Наименование != "Ремонт" || (existing != null && existing.RoomId == r.Id))
+                .Where(r =>
+                {
+                    string status = r.СтатусыКомнат != null ? r.СтатусыКомнат.Наименование : "";
+                    // Занятые и ремонтируемые номера недоступны для новых броней;
+                    // для редактируемой брони её собственный номер остаётся в списке.
+                    if (status == "Ремонт" || status == "Занят")
+                        return existing != null && existing.RoomId == r.Id;
+                    return true;
+                })
                 .Select(r => new RoomOption
                 {
                     Id = r.Id,
@@ -109,7 +120,7 @@ namespace Гостиница
 
         private void Save_Click(object sender, RoutedEventArgs e)
         {
-            ErrorText.Visibility = Visibility.Collapsed;
+            ErrorText.Text = "";
 
             var guest = SelectedGuest;
             var room = SelectedRoom;
@@ -139,6 +150,23 @@ namespace Гостиница
             if (existing == null && checkIn < DateTime.Today)
             {
                 ShowError("Дата заезда не может быть в прошлом.");
+                return;
+            }
+
+            // Актуальный статус номера из БД: защита от бронирования занятого или ремонтируемого номера.
+            // (Список номеров в окне уже отфильтрован, но статус мог измениться после открытия окна.)
+            string roomStatus = db.Database.SqlQuery<string>(
+                "SELECT ISNULL(s.Наименование, N'') FROM dbo.Комнаты r LEFT JOIN dbo.СтатусыКомнат s ON s.Id = r.StatusId WHERE r.Id = @p0",
+                room.Id).FirstOrDefault() ?? "";
+            bool sameRoomBooking = existing != null && existing.RoomId == room.Id;
+            if (roomStatus == "Ремонт" && !sameRoomBooking)
+            {
+                ShowError("Номер находится в ремонте и недоступен для бронирования.");
+                return;
+            }
+            if (roomStatus == "Занят" && !sameRoomBooking)
+            {
+                ShowError("Номер сейчас занят гостем. Выберите другой номер или дождитесь выезда.");
                 return;
             }
 
@@ -195,6 +223,17 @@ WHERE Id = @p6",
                 {
                     db.Database.ExecuteSqlCommand(
                         "UPDATE dbo.Комнаты SET StatusId = 5 WHERE Id = @p0 AND StatusId IN (1, 5)", room.Id);
+                }
+
+                // Перенос брони в другой номер: возвращаем прежнему номеру корректный статус.
+                if (existing != null && existing.RoomId != room.Id)
+                {
+                    HotelData.RefreshRoomStatus(db, existing.RoomId);
+                    if (existing.Status == "active")
+                    {
+                        db.Database.ExecuteSqlCommand(
+                            "UPDATE dbo.Комнаты SET StatusId = 2 WHERE Id = @p0 AND StatusId IN (1, 3, 5)", room.Id);
+                    }
                 }
 
                 Saved = true;

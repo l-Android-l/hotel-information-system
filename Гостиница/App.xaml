@@ -17,6 +17,8 @@
             <SolidColorBrush x:Key="CardBorderBrush" Color="#E2E8F0"/>
             <SolidColorBrush x:Key="MutedBrush" Color="#6B7280"/>
             <SolidColorBrush x:Key="SubtleBrush" Color="#F1F4F9"/>
+            <SolidColorBrush x:Key="ScrollThumbBrush" Color="#CBD5E1"/>
+            <SolidColorBrush x:Key="ScrollThumbHoverBrush" Color="#94A3B8"/>
 
             <SolidColorBrush x:Key="SidebarBrush" Color="#0E1626"/>
             <SolidColorBrush x:Key="SidebarActiveBrush" Color="#1C2A44"/>

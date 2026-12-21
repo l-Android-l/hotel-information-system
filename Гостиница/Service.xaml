@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:Гостиница"
         Title="Гостиница — панель управления" Height="820" Width="1320" MinHeight="700" MinWidth="1120"
-        WindowStartupLocation="CenterScreen"
+        WindowStartupLocation="CenterScreen" Icon="app.ico"
         Background="{DynamicResource BackgroundBrush}" Foreground="{DynamicResource HeaderBrush}"
         FontFamily="Segoe UI" FontSize="13">
 
@@ -22,18 +22,55 @@
                         <Grid Background="Transparent">
                             <Border x:Name="Bg" Background="Transparent" CornerRadius="8" Margin="10,2"/>
                             <Rectangle x:Name="Bar" Width="3" Height="18" HorizontalAlignment="Left" Fill="{DynamicResource AccentBrush}" RadiusX="2" RadiusY="2" Visibility="Collapsed"/>
-                            <TextBlock x:Name="Label" Text="{TemplateBinding Content}" Foreground="{DynamicResource SidebarMutedBrush}" Margin="24,0,10,0" VerticalAlignment="Center" FontSize="13" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock x:Name="Icon" Text="{Binding Path=(local:Nav.Icon), RelativeSource={RelativeSource TemplatedParent}}" FontFamily="Segoe MDL2 Assets" FontSize="15" Foreground="{DynamicResource SidebarMutedBrush}" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="23,0,0,0"/>
+                            <TextBlock x:Name="Label" Text="{TemplateBinding Content}" Foreground="{DynamicResource SidebarMutedBrush}" Margin="50,0,10,0" VerticalAlignment="Center" FontSize="13" TextTrimming="CharacterEllipsis"/>
                         </Grid>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="Bg" Property="Background" Value="#16233A"/>
                                 <Setter TargetName="Label" Property="Foreground" Value="{DynamicResource SidebarTextBrush}"/>
+                                <Setter TargetName="Icon" Property="Foreground" Value="{DynamicResource SidebarTextBrush}"/>
                             </Trigger>
                             <Trigger Property="IsChecked" Value="True">
                                 <Setter TargetName="Bg" Property="Background" Value="{DynamicResource SidebarActiveBrush}"/>
                                 <Setter TargetName="Bar" Property="Visibility" Value="Visible"/>
                                 <Setter TargetName="Label" Property="Foreground" Value="{DynamicResource SidebarTextBrush}"/>
                                 <Setter TargetName="Label" Property="FontWeight" Value="SemiBold"/>
+                                <Setter TargetName="Icon" Property="Foreground" Value="{DynamicResource SidebarTextBrush}"/>
+                            </Trigger>
+                            <Trigger Property="local:Nav.Collapsed" Value="True">
+                                <Setter TargetName="Label" Property="Visibility" Value="Collapsed"/>
+                                <Setter TargetName="Icon" Property="HorizontalAlignment" Value="Center"/>
+                                <Setter TargetName="Icon" Property="Margin" Value="0"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Кнопка сворачивания/разворачивания боковой панели -->
+        <Style x:Key="SidebarIconButton" TargetType="Button">
+            <Setter Property="Width" Value="28"/>
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="MinWidth" Value="0"/>
+            <Setter Property="MinHeight" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource SidebarMutedBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="Transparent" CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#16233A"/>
+                                <Setter Property="Foreground" Value="{DynamicResource SidebarTextBrush}"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -295,50 +332,70 @@
 
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="228"/>
+            <ColumnDefinition x:Name="SidebarColumn" Width="228"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
         <!-- ================= Боковое меню ================= -->
         <Border Grid.Column="0" Background="{DynamicResource SidebarBrush}">
             <DockPanel LastChildFill="True">
-                <StackPanel DockPanel.Dock="Top" Margin="24,24,20,20">
-                    <TextBlock x:Name="BrandText" Text="ГОСТИНИЦА" Foreground="{DynamicResource SidebarTextBrush}" FontSize="15" FontWeight="Bold"/>
-                    <TextBlock x:Name="BrandSub" Text="система управления отелем" Foreground="{DynamicResource SidebarMutedBrush}" FontSize="10.5" Margin="0,4,0,0"/>
+                <!-- Шапка: развёрнутый вид -->
+                <Grid x:Name="BrandExpanded" DockPanel.Dock="Top" Margin="24,24,14,18">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                        <TextBlock x:Name="BrandText" Text="ГОСТИНИЦА" Foreground="{DynamicResource SidebarTextBrush}" FontSize="15" FontWeight="Bold"/>
+                        <TextBlock x:Name="BrandSub" Text="система управления отелем" Foreground="{DynamicResource SidebarMutedBrush}" FontSize="10.5" Margin="0,4,0,0"/>
+                    </StackPanel>
+                    <Button Grid.Column="1" Style="{StaticResource SidebarIconButton}" Click="ToggleSidebar_Click" ToolTip="Свернуть меню" VerticalAlignment="Center">
+                        <TextBlock Text="&#xE76B;" FontFamily="Segoe MDL2 Assets" FontSize="11"/>
+                    </Button>
+                </Grid>
+
+                <!-- Шапка: свёрнутый вид -->
+                <StackPanel x:Name="BrandCollapsed" DockPanel.Dock="Top" Margin="0,18,0,10" Visibility="Collapsed">
+                    <Border Width="36" Height="36" CornerRadius="10" Background="{DynamicResource PrimaryBrush}" HorizontalAlignment="Center" ToolTip="Гостиница">
+                        <TextBlock Text="Г" Foreground="White" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <Button Style="{StaticResource SidebarIconButton}" Click="ToggleSidebar_Click" ToolTip="Развернуть меню" HorizontalAlignment="Center" Margin="0,10,0,0">
+                        <TextBlock Text="&#xE76C;" FontFamily="Segoe MDL2 Assets" FontSize="11"/>
+                    </Button>
                 </StackPanel>
 
-                <Border DockPanel.Dock="Bottom" Margin="14,12,14,0" Padding="8,12,8,2" BorderBrush="#1E2A3F" BorderThickness="0,1,0,0">
+                <Border x:Name="SidebarFooter" DockPanel.Dock="Bottom" Margin="14,12,14,10" Padding="8,12,8,8" BorderBrush="#1E2A3F" BorderThickness="0,1,0,0">
                     <Grid>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="34"/>
+                            <ColumnDefinition x:Name="UserAvatarColumn" Width="34"/>
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
-                        <Border Width="32" Height="32" CornerRadius="16" Background="#24385A" VerticalAlignment="Center">
+                        <Border x:Name="UserAvatar" Width="32" Height="32" CornerRadius="16" Background="#24385A" VerticalAlignment="Center" HorizontalAlignment="Center">
                             <TextBlock x:Name="UserInitialsText" Foreground="White" FontSize="11" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
-                        <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
+                        <StackPanel x:Name="UserInfoPanel" Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
                             <TextBlock x:Name="UserNameTextBlock" Foreground="{DynamicResource SidebarTextBrush}" FontSize="12" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
-                            <TextBlock x:Name="UserRoleText" Foreground="{DynamicResource SidebarMutedBrush}" FontSize="10.5" Margin="0,2,0,0"/>
+                            <TextBlock x:Name="UserRoleText" Foreground="{DynamicResource SidebarMutedBrush}" FontSize="10.5" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
                         </StackPanel>
                     </Grid>
                 </Border>
 
                 <ScrollViewer VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled">
                     <StackPanel Margin="0,0,0,8">
-                        <TextBlock Text="РАЗДЕЛЫ" Foreground="#55657D" FontSize="9.5" FontWeight="SemiBold" Margin="24,0,0,6"/>
-                        <RadioButton x:Name="NavDashboard" Style="{StaticResource NavItem}" GroupName="nav" Content="Сводка" Tag="dashboard" IsChecked="True" Checked="Nav_Checked"/>
-                        <RadioButton x:Name="NavBookings" Style="{StaticResource NavItem}" GroupName="nav" Content="Брони" Tag="bookings" Checked="Nav_Checked"/>
-                        <RadioButton x:Name="NavGuests" Style="{StaticResource NavItem}" GroupName="nav" Content="Гости" Tag="guests" Checked="Nav_Checked"/>
-                        <RadioButton x:Name="NavRooms" Style="{StaticResource NavItem}" GroupName="nav" Content="Номера" Tag="rooms" Checked="Nav_Checked"/>
-                        <RadioButton x:Name="NavService" Style="{StaticResource NavItem}" GroupName="nav" Content="Обслуживание" Tag="service" Checked="Nav_Checked"/>
-                        <RadioButton x:Name="NavStock" Style="{StaticResource NavItem}" GroupName="nav" Content="Склад" Tag="stock" Checked="Nav_Checked"/>
-                        <RadioButton x:Name="NavStaff" Style="{StaticResource NavItem}" GroupName="nav" Content="Сотрудники" Tag="staff" Checked="Nav_Checked"/>
-                        <RadioButton x:Name="NavRefs" Style="{StaticResource NavItem}" GroupName="nav" Content="Справочники" Tag="refs" Checked="Nav_Checked"/>
-                        <TextBlock Text="АНАЛИТИКА" Foreground="#55657D" FontSize="9.5" FontWeight="SemiBold" Margin="24,14,0,6"/>
-                        <RadioButton x:Name="NavReports" Style="{StaticResource NavItem}" GroupName="nav" Content="Отчёты" Tag="reports" Checked="Nav_Checked"/>
-                        <RadioButton x:Name="NavAudit" Style="{StaticResource NavItem}" GroupName="nav" Content="Журнал действий" Tag="audit" Checked="Nav_Checked"/>
-                        <TextBlock Text="СИСТЕМА" Foreground="#55657D" FontSize="9.5" FontWeight="SemiBold" Margin="24,14,0,6"/>
-                        <RadioButton x:Name="NavSettings" Style="{StaticResource NavItem}" GroupName="nav" Content="Настройки" Tag="settings" Checked="Nav_Checked"/>
+                        <TextBlock x:Name="NavGroupMain" Text="РАЗДЕЛЫ" Foreground="#55657D" FontSize="9.5" FontWeight="SemiBold" Margin="24,0,0,6"/>
+                        <RadioButton x:Name="NavDashboard" Style="{StaticResource NavItem}" GroupName="nav" Content="Сводка" Tag="dashboard" local:Nav.Icon="&#xE80F;" ToolTip="Сводка" IsChecked="True" Checked="Nav_Checked"/>
+                        <RadioButton x:Name="NavBookings" Style="{StaticResource NavItem}" GroupName="nav" Content="Брони" Tag="bookings" local:Nav.Icon="&#xE787;" ToolTip="Брони" Checked="Nav_Checked"/>
+                        <RadioButton x:Name="NavGuests" Style="{StaticResource NavItem}" GroupName="nav" Content="Гости" Tag="guests" local:Nav.Icon="&#xE716;" ToolTip="Гости" Checked="Nav_Checked"/>
+                        <RadioButton x:Name="NavRooms" Style="{StaticResource NavItem}" GroupName="nav" Content="Номера" Tag="rooms" local:Nav.Icon="&#xE80A;" ToolTip="Номера" Checked="Nav_Checked"/>
+                        <RadioButton x:Name="NavService" Style="{StaticResource NavItem}" GroupName="nav" Content="Обслуживание" Tag="service" local:Nav.Icon="&#xE90F;" ToolTip="Обслуживание" Checked="Nav_Checked"/>
+                        <RadioButton x:Name="NavStock" Style="{StaticResource NavItem}" GroupName="nav" Content="Склад" Tag="stock" local:Nav.Icon="&#xE7B8;" ToolTip="Склад" Checked="Nav_Checked"/>
+                        <RadioButton x:Name="NavStaff" Style="{StaticResource NavItem}" GroupName="nav" Content="Сотрудники" Tag="staff" local:Nav.Icon="&#xE77B;" ToolTip="Сотрудники" Checked="Nav_Checked"/>
+                        <RadioButton x:Name="NavRefs" Style="{StaticResource NavItem}" GroupName="nav" Content="Справочники" Tag="refs" local:Nav.Icon="&#xE8F1;" ToolTip="Справочники" Checked="Nav_Checked"/>
+                        <TextBlock x:Name="NavGroupAnalytics" Text="АНАЛИТИКА" Foreground="#55657D" FontSize="9.5" FontWeight="SemiBold" Margin="24,14,0,6"/>
+                        <RadioButton x:Name="NavReports" Style="{StaticResource NavItem}" GroupName="nav" Content="Отчёты" Tag="reports" local:Nav.Icon="&#xE9F9;" ToolTip="Отчёты" Checked="Nav_Checked"/>
+                        <RadioButton x:Name="NavAudit" Style="{StaticResource NavItem}" GroupName="nav" Content="Журнал действий" Tag="audit" local:Nav.Icon="&#xE81C;" ToolTip="Журнал действий" Checked="Nav_Checked"/>
+                        <TextBlock x:Name="NavGroupSystem" Text="СИСТЕМА" Foreground="#55657D" FontSize="9.5" FontWeight="SemiBold" Margin="24,14,0,6"/>
+                        <RadioButton x:Name="NavSettings" Style="{StaticResource NavItem}" GroupName="nav" Content="Настройки" Tag="settings" local:Nav.Icon="&#xE713;" ToolTip="Настройки" Checked="Nav_Checked"/>
                     </StackPanel>
                 </ScrollViewer>
             </DockPanel>

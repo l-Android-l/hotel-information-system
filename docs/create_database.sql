@@ -387,12 +387,12 @@ IF NOT EXISTS (SELECT 1 FROM dbo.Обслуживание)
 BEGIN
     SET IDENTITY_INSERT dbo.Обслуживание ON;
     INSERT INTO dbo.Обслуживание (Id, RoomId, EmployeeId, ServiceDate, TypeId, Notes) VALUES
-        (1, 1, 3, '2026-12-14T10:30:00', 1, N'Плановая уборка после выезда гостя'),
-        (2, 3, 3, '2026-12-15T09:10:00', 5, N'Генеральная уборка, замена белья'),
-        (3, 5, 4, '2026-12-13T14:00:00', 2, N'Замена смесителя, проверка санузла'),
-        (4, 1, 3, '2026-12-12T11:00:00', 3, N'Замена полотенец и постельного белья'),
-        (5, 4, 3, '2026-12-15T08:40:00', 1, N'Подготовка номера к заселению'),
-        (6, 8, 4, '2026-12-11T16:20:00', 4, N'Чистка кондиционера');
+        (1, 1, 3, DATEADD(day, -5, CAST(GETDATE() AS date)), 1, N'Плановая уборка после выезда гостя'),
+        (2, 3, 3, DATEADD(day, -4, CAST(GETDATE() AS date)), 5, N'Генеральная уборка, замена белья'),
+        (3, 5, 4, DATEADD(day, -3, CAST(GETDATE() AS date)), 2, N'Замена смесителя, проверка санузла'),
+        (4, 1, 3, DATEADD(day, -2, CAST(GETDATE() AS date)), 3, N'Замена полотенец и постельного белья'),
+        (5, 4, 3, DATEADD(day, -1, CAST(GETDATE() AS date)), 1, N'Подготовка номера к заселению'),
+        (6, 8, 4, DATEADD(day, -1, CAST(GETDATE() AS date)), 4, N'Чистка кондиционера');
     SET IDENTITY_INSERT dbo.Обслуживание OFF;
 END
 GO
@@ -413,11 +413,14 @@ GO
 IF NOT EXISTS (SELECT 1 FROM dbo.Брони)
 BEGIN
     SET IDENTITY_INSERT dbo.Брони ON;
+    -- Даты броней считаются от текущего дня, чтобы демо-состояние оставалось актуальным:
+    -- два активных проживания (101 и 302), бронь с заездом сегодня (201) и завершённая бронь (103).
+    DECLARE @today DATE = CAST(GETDATE() AS date);
     INSERT INTO dbo.Брони (Id, GuestId, RoomId, CheckInDate, CheckOutDate, Status, GuestsCount, Notes, CreatedBy) VALUES
-        (1, 1, 1, '2026-12-14', '2026-12-20', N'active',  1, N'Поздний заезд после 22:00', 1),
-        (2, 2, 8, '2026-12-15', '2026-12-19', N'active',  2, NULL, 5),
-        (3, 3, 4, '2026-12-21', '2026-12-25', N'booked',  2, N'Парковка, второй этаж', 5),
-        (4, 4, 3, '2026-12-10', '2026-12-14', N'closed',  1, N'Выехала раньше, номер на уборке', 1);
+        (1, 1, 1, DATEADD(day, -2, @today), DATEADD(day, 2, @today), N'active',  1, N'Поздний заезд после 22:00', 1),
+        (2, 2, 8, DATEADD(day, -1, @today), DATEADD(day, 1, @today), N'active',  2, NULL, 5),
+        (3, 3, 4, @today,                   DATEADD(day, 4, @today), N'booked',  2, N'Парковка, второй этаж', 5),
+        (4, 4, 3, DATEADD(day, -10, @today),DATEADD(day, -6, @today), N'closed', 1, N'Выехала раньше, номер на уборке', 1);
     SET IDENTITY_INSERT dbo.Брони OFF;
 END
 GO

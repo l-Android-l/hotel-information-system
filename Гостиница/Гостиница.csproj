@@ -8,6 +8,7 @@
     <OutputType>WinExe</OutputType>
     <RootNamespace>Гостиница</RootNamespace>
     <AssemblyName>Гостиница</AssemblyName>
+    <ApplicationIcon>app.ico</ApplicationIcon>
     <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
@@ -88,6 +89,7 @@
       <DependentUpon>GuestWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="HotelData.cs" />
+    <Compile Include="Nav.cs" />
     <Compile Include="PdfReport.cs" />
     <Compile Include="Reports.cs" />
     <Compile Include="XlsxWriter.cs" />
@@ -233,6 +235,7 @@
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
+    <Resource Include="app.ico" />
     <Resource Include="Resources\Noto\NotoSans-Bold.ttf" />
     <Resource Include="Resources\Noto\NotoSans-BoldItalic.ttf" />
     <Resource Include="Resources\Noto\NotoSans-Italic.ttf" />

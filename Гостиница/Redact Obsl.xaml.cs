@@ -1,16 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 
 namespace Гостиница
 {
@@ -32,7 +22,7 @@ namespace Гостиница
 
             // Заполнить списки
             var employees = context.Сотрудники.Select(s => new { s.Id, s.ФИО }).ToList();
-            var empCtrl = this.FindName("EmployeeBox") as ComboBox;
+            var empCtrl = this.FindName("EmployeeBox") as System.Windows.Controls.ComboBox;
             if (empCtrl != null)
             {
                 empCtrl.ItemsSource = employees;
@@ -42,7 +32,7 @@ namespace Гостиница
             }
 
             var types = context.ТипыОбслуживания.Select(t => new { t.Id, t.Наименование }).ToList();
-            var typeCtrl = this.FindName("TypeBox") as ComboBox;
+            var typeCtrl = this.FindName("TypeBox") as System.Windows.Controls.ComboBox;
             if (typeCtrl != null)
             {
                 typeCtrl.ItemsSource = types;
@@ -52,7 +42,7 @@ namespace Гостиница
             }
 
             var rooms = context.Комнаты.Select(r => new { r.Id, r.RoomNumber }).ToList();
-            var roomCtrl = this.FindName("RoomBox") as ComboBox;
+            var roomCtrl = this.FindName("RoomBox") as System.Windows.Controls.ComboBox;
             if (roomCtrl != null)
             {
                 roomCtrl.ItemsSource = rooms;
@@ -66,8 +56,19 @@ namespace Гостиница
             this.mainWindow = mainWindow;
         }
 
+        private void ShowError(string msg)
+        {
+            ErrorText.Text = msg;
+        }
+
+        private void Cancel_Click(object sender, RoutedEventArgs e)
+        {
+            this.Close();
+        }
+
         private void Button_Click(object sender, RoutedEventArgs e)
         {
+            ErrorText.Text = "";
             try
             {
                 // Находим запись в базе данных
@@ -75,26 +76,24 @@ namespace Гостиница
 
                 if (product == null)
                 {
-                    MessageBox.Show("Запись не найдена в базе данных");
+                    ShowError("Запись не найдена в базе данных");
                     return;
                 }
 
-                // Преобразуем и проверяем введенные значения
-
                 // Проверка номера комнаты
-                var roomSel = this.FindName("RoomBox") as ComboBox;
+                var roomSel = this.FindName("RoomBox") as System.Windows.Controls.ComboBox;
                 if (roomSel == null || roomSel.SelectedValue == null || !int.TryParse(roomSel.SelectedValue.ToString(), out int roomId))
                 {
-                    MessageBox.Show("Выберите комнату");
+                    ShowError("Выберите комнату");
                     return;
                 }
                 product.RoomId = roomId;
 
                 // Проверка сотрудника
-                var empSel = this.FindName("EmployeeBox") as ComboBox;
+                var empSel = this.FindName("EmployeeBox") as System.Windows.Controls.ComboBox;
                 if (empSel == null || empSel.SelectedValue == null || !int.TryParse(empSel.SelectedValue.ToString(), out int employeeId))
                 {
-                    MessageBox.Show("Выберите сотрудника");
+                    ShowError("Выберите сотрудника");
                     return;
                 }
                 product.EmployeeId = employeeId;
@@ -102,25 +101,25 @@ namespace Гостиница
                 // Проверка даты
                 if (date.SelectedDate == null)
                 {
-                    MessageBox.Show("Выберите дату");
+                    ShowError("Выберите дату");
                     return;
                 }
                 product.ServiceDate = date.SelectedDate.Value;
 
                 // Проверка типа обслуживания
-                var typeSel = this.FindName("TypeBox") as ComboBox;
+                var typeSel = this.FindName("TypeBox") as System.Windows.Controls.ComboBox;
                 if (typeSel == null)
                 {
-                    MessageBox.Show("Тип контроля не найден");
+                    ShowError("Тип обслуживания не найден");
                     return;
                 }
 
                 if (typeSel.SelectedValue == null)
                 {
-                    var typeName = typeSel.Text;
+                    var typeName = typeSel.Text.Trim();
                     if (string.IsNullOrWhiteSpace(typeName))
                     {
-                        MessageBox.Show("Введите или выберите тип обслуживания");
+                        ShowError("Введите или выберите тип обслуживания");
                         return;
                     }
                     var type = db.ТипыОбслуживания.FirstOrDefault(t => t.Наименование == typeName);
@@ -146,12 +145,11 @@ namespace Гостиница
                     mainWindow.LoadData();
                 }
 
-                // Закрываем окно редактирования
                 Close();
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Ошибка при сохранении: {ex.Message}");
+                ShowError("Ошибка при сохранении: " + ex.Message);
             }
         }
     }

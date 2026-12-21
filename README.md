@@ -1,4 +1,4 @@
-# Информационная система «Гостиница» — v2.0.0
+# Информационная система «Гостиница» — v2.0.1
 
 Внутренняя система гостиницы для сотрудников: брони и заезды/выезды, гости,
 номерной фонд с ценами и автостатусами, обслуживание, склад, персонал с ролями,
@@ -7,12 +7,50 @@
 «Информационные системы и программирование», группа ИСП-9-22, 2026.
 
 **Стек:** C# · WPF · .NET Framework 4.7.2 · Entity Framework 5 (Database First) · MS SQL Server · MaterialDesignInXaml · PdfSharp  
-**Демо для проверки:** [готовая сборка + база v2.0.0](https://github.com/l-Android-l/hotel-information-system/releases/tag/v2.0.0) — Windows, запуск в два шага  
+**Демо для проверки:** [готовая сборка + база v2.0.1](https://github.com/l-Android-l/hotel-information-system/releases/tag/v2.0.1) — Windows, запуск в два шага  
 **Документация:** [пояснительная записка](docs/Диплом_Гостиница.pdf) · [скрипт БД](docs/create_database.sql) · [ER-диаграмма](docs/ER-диаграмма.vsdx)
 
 ![Главное окно — сводка](docs/screenshots/dashboard.png)
 
-## Что нового в v2.0.0
+## Что нового в v2.0.1
+
+- **Сворачиваемая боковая панель:** кнопка «Свернуть/Развернуть меню»; в свёрнутом
+  виде остаются только иконки разделов (Segoe MDL2 Assets), логотип и аватар,
+  подписи и заголовки групп скрываются, у пунктов меню есть подсказки.
+- **Иконки разделов и приложения:** свой значок `.ico` у окон и exe,
+  у каждого из 11 пунктов меню — своя иконка.
+- **Меню по ролям:** заголовки групп («Аналитика», «Система»), в которых нет
+  доступных роли разделов, больше не отображаются (например, у менеджера).
+- **Современные элементы управления:** тонкие скруглённые полосы прокрутки
+  (вертикальные и горизонтальные), собственный стиль полей, выпадающих списков,
+  паролей, `DatePicker` с иконкой календаря, скруглённым календарём, выбором
+  месяца и года; вода-подсказка «дд.мм.гггг» в пустых полях даты.
+- **Единый стиль диалогов:** редактор справочника, обслуживание (добавление и
+  редактирование), сотрудник, позиция склада, бронь, гость и номер переведены
+  на общий светлый стиль: заголовок с подзаголовком, поля 36 px, primary-кнопка
+  сохранения и ghost-кнопка «Отмена», встроенная строка ошибки вместо
+  `MessageBox`, без пустот и старых цветных баннеров. Окна брони, гостя и номера
+  стали компактнее.
+- **Логин:** левая панель расширена (текст «Отчёты, журнал действий и права
+  ролей» больше не обрезается), текст в полях логина и пароля сдвинут ближе к
+  левому краю.
+- **Исправлены ошибки:**
+  - нельзя забронировать занятый или ремонтируемый номер: занятые и ремонтируемые
+    номера исключены из списка новых броней, а при сохранении статус номера
+    перепроверяется в БД (защита от устаревшего списка);
+  - просроченные активные проживания (`CheckOutDate <= сегодня`) автоматически
+    закрываются при загрузке данных, номер после выезда переходит в «Уборка»,
+    а свободные/забронированные номера синхронизируются с бронями;
+  - пароль, заданный при приёме сотрудника, теперь хешируется через SHA-256
+    (`PasswordHasher.Hash`), а для нового сотрудника пароль обязателен;
+  - количество на складе не может быть отрицательным (кнопки «−/+» и проверка
+    при сохранении).
+- **Демо-данные:** даты броней и обслуживания в `create_database.sql` считаются
+  от текущего дня (`DATEADD` от `GETDATE()`), поэтому демо-состояние остаётся
+  актуальным: 2 занятых номера (101, 302), 1 забронирован (201), 3 активных
+  брони, 1 завершённая.
+
+### Что было в v2.0.0
 
 - **Брони и проживание:** создание и редактирование броней, проверка пересечения дат
   и вместимости номера, расчёт стоимости, заезд, выезд и отмена, автоматическая
@@ -75,6 +113,10 @@
 |---|---|
 | ![Сводка](docs/screenshots/dashboard.png) | ![Тёмная тема](docs/screenshots/dashboard_dark.png) |
 
+| Свёрнутый сайдбар | Менеджер по бронированию (меню сокращено) |
+|---|---|
+| ![Свёрнутый сайдбар](docs/screenshots/sidebar-collapsed.png) | ![Менеджер](docs/screenshots/manager.png) |
+
 | Брони | Гости |
 |---|---|
 | ![Брони](docs/screenshots/bookings.png) | ![Гости](docs/screenshots/guests.png) |
@@ -82,6 +124,14 @@
 | Номера | Отчёты |
 |---|---|
 | ![Номера](docs/screenshots/rooms.png) | ![Отчёты](docs/screenshots/reports.png) |
+
+| Обслуживание | Склад |
+|---|---|
+| ![Обслуживание](docs/screenshots/service.png) | ![Склад](docs/screenshots/stock.png) |
+
+| Сотрудники | Справочники |
+|---|---|
+| ![Сотрудники](docs/screenshots/staff.png) | ![Справочники](docs/screenshots/references.png) |
 
 | Журнал действий | Настройки |
 |---|---|
@@ -91,17 +141,23 @@
 |---|---|
 | ![Вход](docs/screenshots/login.png) | ![Горничная](docs/screenshots/maid.png) |
 
-Диалоги: [гость](docs/screenshots/guest-dialog.png) ·
+Диалоги: [бронь](docs/screenshots/booking-dialog.png) ·
+[выбор номера](docs/screenshots/booking-roomlist.png) ·
+[календарь](docs/screenshots/booking-calendar.png) ·
+[гость](docs/screenshots/guest-dialog.png) ·
 [номер](docs/screenshots/room-dialog.png) ·
-[бронь](docs/screenshots/booking-dialog.png) ·
+[обслуживание](docs/screenshots/service-dialog.png) ·
+[склад](docs/screenshots/stock-dialog.png) ·
+[сотрудник](docs/screenshots/staff-dialog.png) ·
+[справочник](docs/screenshots/reference-dialog.png) ·
 [ошибка входа](docs/screenshots/login-error.png).
 
 ## Быстрый запуск
 
 ### Вариант 1. Готовая сборка (для проверки)
 
-1. Скачать `hotel-information-system-demo-v2.0.0.zip` со страницы
-   [релиза v2.0.0](https://github.com/l-Android-l/hotel-information-system/releases/tag/v2.0.0)
+1. Скачать `hotel-information-system-demo-v2.0.1.zip` со страницы
+   [релиза v2.0.1](https://github.com/l-Android-l/hotel-information-system/releases/tag/v2.0.1)
    и распаковать в любую папку.
 2. Установить [SQL Server LocalDB](https://learn.microsoft.com/sql/database-engine/configure-windows/sql-server-express-localdb)
    (входит в Visual Studio и SQL Server Express) и `sqlcmd`.
@@ -135,25 +191,32 @@
 ```
 Гостиница.sln
 Гостиница/                 исходный код
-  App.xaml(.cs)            точка входа, темы оформления
+  App.xaml(.cs)            точка входа, темы оформления (светлая/тёмная)
+  app.ico                  иконка приложения и окон
+  Nav.cs                   присоединённые свойства иконки и сворачивания меню
   LoginWindow.xaml(.cs)    авторизация (SHA-256, журнал входов)
-  Service.xaml(.cs)        главное окно: 11 разделов, роли, отчёты, настройки, backup
-  HotelData.cs             POCO и параметризованные SQL-запросы (Dapper-подобные через EF)
+  Service.xaml(.cs)        главное окно: 11 разделов, сворачиваемый сайдбар,
+                           роли, отчёты, настройки, backup
+  HotelData.cs             POCO, параметризованные SQL-запросы, авто-закрытие
+                           просроченных проживаний (CloseExpiredStays)
   Reports.cs               отчёт по загрузке/выручке, настройки
   PdfReport.cs             генерация PDF (PdfSharp)
   XlsxWriter.cs            генерация XLSX без внешних зависимостей
-  Access.cs                роли и права
+  Access.cs                роли, права, PasswordHasher (SHA-256)
   Audit.cs                 автоматический аудит изменений (override SaveChanges)
-  GuestWindow / BookingWindow / KomnataWindow / LoginWindow
+  BookingWindow / GuestWindow / KomnataWindow — бронь, гость, номер
+  RefEditor / Dob Obsl / Redact Obsl / SotrWindow / SkladWindow — диалоги
   Model1.edmx + *.cs       модель Entity Framework и сущности
   lib/PdfSharp.dll         библиотека генерации PDF
-  Resources/Styles.xaml    стили
+  Resources/Styles.xaml    стили: ScrollBar, DatePicker/Calendar, TextBox,
+                           ComboBox, DataGrid, вкладки, кнопки
 docs/
   create_database.sql      схема БД [Тест], миграции и демо-данные (идемпотентно)
   Диплом_Гостиница.pdf/.docx
   Пояснительная_записка_к_ДП.docx
   ER-диаграмма.vsdx
-  screenshots/             скриншоты интерфейса v2.0.0
+  icon.png                 иконка приложения (PNG 256×256)
+  screenshots/             скриншоты интерфейса v2.0.1
 ```
 
 ## Документация

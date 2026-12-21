@@ -19,6 +19,10 @@ namespace Гостиница
             entity = existing;
             main = mainWindow;
 
+            TitleText.Text = entity == null ? "Новый элемент" : "Редактирование";
+            SubtitleText.Text = "Справочник «" + table + "»";
+            Title = table;
+
             if (entity != null)
             {
                 // Заполнить поля
@@ -40,10 +44,18 @@ namespace Гостиница
             }
         }
 
+        private void ShowError(string msg)
+        {
+            ErrorText.Text = msg;
+        }
+
         private void Save_Click(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(NameBox.Text)) { MessageBox.Show("Введите наименование"); return; }
+            ErrorText.Text = "";
+            if (string.IsNullOrWhiteSpace(NameBox.Text)) { ShowError("Введите наименование"); return; }
 
+            try
+            {
             if (entity == null)
             {
                 switch (table)
@@ -92,6 +104,11 @@ namespace Гостиница
             main.LoadData();
             try { main.RefTableBox_SelectionChanged(null, null); } catch { }
             this.Close();
+            }
+            catch (Exception ex)
+            {
+                ShowError("Не удалось сохранить: " + ex.Message);
+            }
         }
 
         private void Cancel_Click(object sender, RoutedEventArgs e)
