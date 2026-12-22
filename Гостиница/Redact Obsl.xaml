@@ -1,7 +1,7 @@
 ﻿<Window x:Class="Гостиница.Redact_Obsl"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Редактировать обслуживание" Height="376" Width="600" Icon="app.ico"
+        Title="Редактировать обслуживание" SizeToContent="Height" Width="600" Icon="app.ico"
         WindowStartupLocation="CenterOwner" ResizeMode="NoResize" ShowInTaskbar="False"
         Background="{DynamicResource BackgroundBrush}" Foreground="{DynamicResource HeaderBrush}"
         FontFamily="Segoe UI" FontSize="13">

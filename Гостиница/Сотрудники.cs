@@ -26,6 +26,7 @@ namespace Гостиница
         public byte[] PasswordHash { get; set; }
         public System.DateTime HireDate { get; set; }
         public Nullable<System.DateTime> FireDate { get; set; }
+        public byte[] Фото { get; set; }
     
         public virtual Должности Должности { get; set; }
         public virtual ICollection<Обслуживание> Обслуживание { get; set; }

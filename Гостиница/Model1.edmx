@@ -76,6 +76,7 @@
           <Property Name="PasswordHash" Type="varbinary" MaxLength="256" Nullable="false" />
           <Property Name="HireDate" Type="date" Nullable="false" />
           <Property Name="FireDate" Type="date" />
+          <Property Name="Фото" Type="varbinary" MaxLength="Max" />
         </EntityType>
         <EntityType Name="СтатусыКомнат">
           <Key>
@@ -300,6 +301,7 @@
           <Property Name="PasswordHash" Type="Binary" MaxLength="256" FixedLength="false" Nullable="false" />
           <Property Name="HireDate" Type="DateTime" Nullable="false" Precision="0" />
           <Property Name="FireDate" Type="DateTime" Precision="0" />
+          <Property Name="Фото" Type="Binary" MaxLength="Max" FixedLength="false" />
           <NavigationProperty Name="Должности" Relationship="Self.FK_Сотрудники_Должности" FromRole="Сотрудники" ToRole="Должности" />
           <NavigationProperty Name="Обслуживание" Relationship="Self.FK_Обслуживание_Сотрудники" FromRole="Сотрудники" ToRole="Обслуживание" />
         </EntityType>
@@ -524,6 +526,7 @@
                 <ScalarProperty Name="PasswordHash" ColumnName="PasswordHash" />
                 <ScalarProperty Name="HireDate" ColumnName="HireDate" />
                 <ScalarProperty Name="FireDate" ColumnName="FireDate" />
+                <ScalarProperty Name="Фото" ColumnName="Фото" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

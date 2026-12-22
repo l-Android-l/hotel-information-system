@@ -1,10 +1,51 @@
 using System;
 using System.Globalization;
+using System.IO;
 using System.Windows.Data;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 
 namespace Гостиница
 {
+    /// <summary>Аватар сотрудника (byte[]) в круглую картинку; null — показываются инициалы.</summary>
+    public class AvatarBrushConverter : IValueConverter
+    {
+        public static ImageBrush ToBrush(byte[] bytes, int decodeWidth = 128)
+        {
+            if (bytes == null || bytes.Length == 0) return null;
+            try
+            {
+                using (var ms = new MemoryStream(bytes))
+                {
+                    var bmp = new BitmapImage();
+                    bmp.BeginInit();
+                    bmp.CacheOption = BitmapCacheOption.OnLoad;
+                    bmp.DecodePixelWidth = decodeWidth;
+                    bmp.StreamSource = ms;
+                    bmp.EndInit();
+                    bmp.Freeze();
+                    var brush = new ImageBrush(bmp) { Stretch = Stretch.UniformToFill };
+                    brush.Freeze();
+                    return brush;
+                }
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            return ToBrush(value as byte[]);
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            throw new NotSupportedException();
+        }
+    }
+
     /// <summary>Цвет бейджа по текстовому статусу/состоянию.</summary>
     public class StatusToBrushConverter : IValueConverter
     {

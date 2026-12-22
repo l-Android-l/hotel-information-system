@@ -155,6 +155,7 @@ SELECT g.Id, g.ФИО AS FullName, g.Phone, g.Email, g.Passport,
 FROM dbo.Гости g
 WHERE @p0 = N'' OR g.ФИО LIKE @p1 OR ISNULL(g.Phone, N'') LIKE @p1
       OR ISNULL(g.Email, N'') LIKE @p1 OR ISNULL(g.Passport, N'') LIKE @p1
+      OR ISNULL(g.Notes, N'') LIKE @p1
 ORDER BY g.ФИО";
             return db.Database.SqlQuery<GuestRow>(sql, q, "%" + q + "%").ToList();
         }
@@ -173,7 +174,8 @@ JOIN dbo.Гости g ON g.Id = b.GuestId
 JOIN dbo.Комнаты r ON r.Id = b.RoomId
 LEFT JOIN dbo.Сотрудники e ON e.Id = b.CreatedBy
 WHERE (@p0 = N'all' OR b.Status = @p0)
-  AND (@p1 = N'' OR g.ФИО LIKE @p2 OR ISNULL(g.Phone, N'') LIKE @p2 OR r.RoomNumber LIKE @p2)
+  AND (@p1 = N'' OR g.ФИО LIKE @p2 OR ISNULL(g.Phone, N'') LIKE @p2 OR r.RoomNumber LIKE @p2
+       OR ISNULL(b.Notes, N'') LIKE @p2)
 ORDER BY CASE b.Status WHEN N'active' THEN 0 WHEN N'booked' THEN 1 ELSE 2 END,
          b.CheckInDate DESC, b.Id DESC";
             return db.Database.SqlQuery<BookingRow>(sql, st, q, "%" + q + "%").ToList();

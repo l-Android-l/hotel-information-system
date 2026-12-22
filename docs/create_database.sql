@@ -68,8 +68,15 @@ CREATE TABLE dbo.Сотрудники (
     PasswordHash VARBINARY(256) NOT NULL,
     HireDate     DATE NOT NULL,
     FireDate     DATE NULL,
+    Фото         VARBINARY(MAX) NULL,
     CONSTRAINT FK_Сотрудники_Должности FOREIGN KEY (PositionId) REFERENCES dbo.Должности (Id)
 );
+GO
+
+-- Аватар сотрудника (v2.0.2): добавляется и к уже существующим базам
+IF COL_LENGTH(N'dbo.Сотрудники', N'Фото') IS NULL
+    ALTER TABLE dbo.Сотрудники ADD Фото VARBINARY(MAX) NULL;
+GO
 
 IF OBJECT_ID(N'dbo.Комнаты', N'U') IS NULL
 CREATE TABLE dbo.Комнаты (

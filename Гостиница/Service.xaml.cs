@@ -67,10 +67,6 @@ namespace Гостиница
             {
                 db.AuditUser = currentUser.ФИО;
                 db.CurrentUserId = currentUser.Id;
-
-                UserNameTextBlock.Text = currentUser.ФИО ?? "";
-                UserRoleText.Text = "…";
-                UserInitialsText.Text = Initials(currentUser.ФИО);
                 role = Access.Parse(ReadRoleCode(currentUser.PositionId));
             }
             else
@@ -78,10 +74,10 @@ namespace Гостиница
                 role = AppRole.Unknown;
             }
 
-            UserRoleText.Text = Access.Title(role);
+            UpdateSidebarUser();
             ApplyAccess();
             TodayText.Text = Capitalize(DateTime.Now.ToString("dddd, d MMMM", CultureInfo.GetCultureInfo("ru-RU")));
-            AboutText.Text = "ИС «Гостиница» · версия 2.0.1 · WPF, Entity Framework 6, MS SQL Server";
+            AboutText.Text = "ИС «Гостиница» · версия 2.0.2 · WPF, Entity Framework 6, MS SQL Server";
             loaded = true;
 
             LoadData();
@@ -102,6 +98,34 @@ namespace Гостиница
             for (int i = 0; i < parts.Length && i < 2; i++)
                 result += char.ToUpper(parts[i][0]);
             return result;
+        }
+
+        /// <summary>Имя, роль, инициалы и аватар текущего пользователя в футере сайдбара.</summary>
+        private void UpdateSidebarUser()
+        {
+            if (currentUser == null)
+            {
+                UserNameTextBlock.Text = "";
+                UserRoleText.Text = Access.Title(role);
+                UserInitialsText.Text = "?";
+                UserAvatar.Background = new SolidColorBrush(Color.FromRgb(0x24, 0x38, 0x5A));
+                UserInitialsText.Visibility = Visibility.Visible;
+                return;
+            }
+            UserNameTextBlock.Text = currentUser.ФИО ?? "";
+            UserRoleText.Text = Access.Title(role);
+            UserInitialsText.Text = Initials(currentUser.ФИО);
+            var brush = AvatarBrushConverter.ToBrush(currentUser.Фото, 96);
+            if (brush != null)
+            {
+                UserAvatar.Background = brush;
+                UserInitialsText.Visibility = Visibility.Collapsed;
+            }
+            else
+            {
+                UserAvatar.Background = new SolidColorBrush(Color.FromRgb(0x24, 0x38, 0x5A));
+                UserInitialsText.Visibility = Visibility.Visible;
+            }
         }
 
         private string ReadRoleCode(int? positionId)
@@ -305,6 +329,12 @@ namespace Гостиница
                 KOM = db.Комнаты.Include("СтатусыКомнат").ToList();
                 SKL = db.Склад.Include("Состояния").ToList();
                 SOT = db.Сотрудники.Include("Должности").ToList();
+                if (currentUser != null)
+                {
+                    var fresh = SOT.FirstOrDefault(u => u.Id == currentUser.Id);
+                    if (fresh != null) currentUser = fresh;
+                    UpdateSidebarUser();
+                }
 
                 InitFilters();
                 LoadGuests();

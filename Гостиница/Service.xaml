@@ -9,6 +9,7 @@
 
     <Window.Resources>
         <local:StatusToBrushConverter x:Key="StatusBrush"/>
+        <local:AvatarBrushConverter x:Key="AvatarBrush"/>
 
         <!-- Навигация -->
         <Style x:Key="NavItem" TargetType="RadioButton">
@@ -356,9 +357,7 @@
 
                 <!-- Шапка: свёрнутый вид -->
                 <StackPanel x:Name="BrandCollapsed" DockPanel.Dock="Top" Margin="0,18,0,10" Visibility="Collapsed">
-                    <Border Width="36" Height="36" CornerRadius="10" Background="{DynamicResource PrimaryBrush}" HorizontalAlignment="Center" ToolTip="Гостиница">
-                        <TextBlock Text="Г" Foreground="White" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    </Border>
+                    <Image Source="app.png" Width="36" Height="36" HorizontalAlignment="Center" ToolTip="Гостиница" RenderOptions.BitmapScalingMode="HighQuality"/>
                     <Button Style="{StaticResource SidebarIconButton}" Click="ToggleSidebar_Click" ToolTip="Развернуть меню" HorizontalAlignment="Center" Margin="0,10,0,0">
                         <TextBlock Text="&#xE76C;" FontFamily="Segoe MDL2 Assets" FontSize="11"/>
                     </Button>
@@ -371,7 +370,9 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                         <Border x:Name="UserAvatar" Width="32" Height="32" CornerRadius="16" Background="#24385A" VerticalAlignment="Center" HorizontalAlignment="Center">
-                            <TextBlock x:Name="UserInitialsText" Foreground="White" FontSize="11" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <Grid>
+                                <TextBlock x:Name="UserInitialsText" Foreground="White" FontSize="11" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Grid>
                         </Border>
                         <StackPanel x:Name="UserInfoPanel" Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
                             <TextBlock x:Name="UserNameTextBlock" Foreground="{DynamicResource SidebarTextBrush}" FontSize="12" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
@@ -581,7 +582,7 @@
                             <Button x:Name="ExportBookingsButton" Style="{StaticResource BtnSecondary}" Content="Экспорт CSV" Click="ExportBookings_Click" Margin="8,0,0,0"/>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <TextBox x:Name="PoiskBooking" Style="{StaticResource SearchBox}" Tag="Гость, телефон или номер" Text="" TextChanged="PoiskBooking_TextChanged"/>
+                            <TextBox x:Name="PoiskBooking" Style="{StaticResource SearchBox}" Tag="Гость, телефон, номер или комментарий" Text="" Width="360" TextChanged="PoiskBooking_TextChanged"/>
                             <ComboBox x:Name="FilterBooking" Style="{StaticResource Combo}" Width="170" Margin="8,0,0,0" SelectionChanged="FilterBooking_SelectionChanged"/>
                         </StackPanel>
                     </DockPanel>
@@ -590,12 +591,12 @@
                         <DataGrid x:Name="BookingsGrid" Style="{StaticResource DataTable}">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="№" Binding="{Binding Id}" Width="44"/>
-                                <DataGridTextColumn Header="ГОСТЬ" Binding="{Binding GuestName}" Width="*"/>
-                                <DataGridTextColumn Header="НОМЕР" Binding="{Binding RoomNumber}" Width="70"/>
-                                <DataGridTextColumn Header="ПЕРИОД" Binding="{Binding PeriodText}" Width="176"/>
-                                <DataGridTextColumn Header="НОЧЕЙ" Binding="{Binding Nights}" Width="68"/>
-                                <DataGridTextColumn Header="ГОСТЕЙ" Binding="{Binding GuestsCount}" Width="68"/>
-                                <DataGridTemplateColumn Header="СТАТУС" Width="140">
+                                <DataGridTextColumn Header="ГОСТЬ" Binding="{Binding GuestName}" Width="*" MinWidth="140"/>
+                                <DataGridTextColumn Header="НОМЕР" Binding="{Binding RoomNumber}" Width="62"/>
+                                <DataGridTextColumn Header="ПЕРИОД" Binding="{Binding PeriodText}" Width="164"/>
+                                <DataGridTextColumn Header="НОЧЕЙ" Binding="{Binding Nights}" Width="56"/>
+                                <DataGridTextColumn Header="ГОСТЕЙ" Binding="{Binding GuestsCount}" Width="60"/>
+                                <DataGridTemplateColumn Header="СТАТУС" Width="128">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <Border Background="{Binding StatusBrush}" CornerRadius="9" Padding="8,2" HorizontalAlignment="Left">
@@ -604,7 +605,14 @@
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>
-                                <DataGridTextColumn Header="СОЗДАЛ" Binding="{Binding CreatedByName}" Width="170"/>
+                                <DataGridTemplateColumn Header="КОММЕНТАРИЙ" Width="164">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Notes}" Foreground="{DynamicResource MutedBrush}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Notes}" VerticalAlignment="Center"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTextColumn Header="СОЗДАЛ" Binding="{Binding CreatedByName}" Width="168"/>
                             </DataGrid.Columns>
                         </DataGrid>
                     </Border>
@@ -630,18 +638,25 @@
                             <Button x:Name="DeleteGuestButton" Style="{StaticResource BtnDanger}" Content="Удалить" Click="DeleteGuest_Click"/>
                             <Button x:Name="ExportGuestsButton" Style="{StaticResource BtnSecondary}" Content="Экспорт CSV" Click="ExportGuests_Click" Margin="8,0,0,0"/>
                         </StackPanel>
-                        <TextBox x:Name="PoiskGuest" Style="{StaticResource SearchBox}" Tag="ФИО, телефон, паспорт" Text="" TextChanged="PoiskGuest_TextChanged" HorizontalAlignment="Left"/>
+                        <TextBox x:Name="PoiskGuest" Style="{StaticResource SearchBox}" Tag="ФИО, телефон, паспорт или комментарий" Text="" Width="360" TextChanged="PoiskGuest_TextChanged" HorizontalAlignment="Left"/>
                     </DockPanel>
 
                     <Border Grid.Row="1" Style="{StaticResource Card}" Padding="6,4,6,6">
                         <DataGrid x:Name="GuestsGrid" Style="{StaticResource DataTable}">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="ГОСТЬ" Binding="{Binding FullName}" Width="*"/>
-                                <DataGridTextColumn Header="ТЕЛЕФОН" Binding="{Binding Phone}" Width="150"/>
-                                <DataGridTextColumn Header="EMAIL" Binding="{Binding Email}" Width="190"/>
-                                <DataGridTextColumn Header="ПАСПОРТ" Binding="{Binding Passport}" Width="130"/>
-                                <DataGridTextColumn Header="ДАТА РОЖД." Binding="{Binding BirthDate, StringFormat='dd.MM.yyyy'}" Width="100"/>
-                                <DataGridTextColumn Header="БРОНЕЙ" Binding="{Binding BookingsCount}" Width="64"/>
+                                <DataGridTextColumn Header="ТЕЛЕФОН" Binding="{Binding Phone}" Width="138"/>
+                                <DataGridTextColumn Header="EMAIL" Binding="{Binding Email}" Width="168"/>
+                                <DataGridTextColumn Header="ПАСПОРТ" Binding="{Binding Passport}" Width="118"/>
+                                <DataGridTextColumn Header="ДАТА РОЖД." Binding="{Binding BirthDate, StringFormat='dd.MM.yyyy'}" Width="96"/>
+                                <DataGridTextColumn Header="БРОНЕЙ" Binding="{Binding BookingsCount}" Width="62"/>
+                                <DataGridTemplateColumn Header="КОММЕНТАРИЙ" Width="190">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Notes}" Foreground="{DynamicResource MutedBrush}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Notes}" VerticalAlignment="Center"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
                             </DataGrid.Columns>
                         </DataGrid>
                     </Border>
@@ -800,6 +815,17 @@
                     <Border Grid.Row="1" Style="{StaticResource Card}" Padding="6,4,6,6">
                         <DataGrid x:Name="Sot" Style="{StaticResource DataTable}">
                             <DataGrid.Columns>
+                                <DataGridTemplateColumn Header="ФОТО" Width="56">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Grid Width="28" Height="28" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                <Border CornerRadius="14" Background="#E2E8F0"/>
+                                                <TextBlock Text="&#xE77B;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="#64748B" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                <Border CornerRadius="14" Background="{Binding Фото, Converter={StaticResource AvatarBrush}}"/>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
                                 <DataGridTextColumn Header="ФИО" Binding="{Binding ФИО}" Width="*"/>
                                 <DataGridTextColumn Header="ДОЛЖНОСТЬ" Binding="{Binding Должности.Наименование}" Width="200"/>
                                 <DataGridTextColumn Header="ЛОГИН" Binding="{Binding Login}" Width="130"/>

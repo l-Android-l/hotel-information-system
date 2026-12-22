@@ -119,9 +119,7 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <StackPanel Grid.Row="0">
-                        <Border Width="44" Height="44" CornerRadius="12" Background="#2D6CDF" HorizontalAlignment="Left">
-                            <TextBlock Text="Г" Foreground="White" FontSize="22" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
+                        <Image Source="app.png" Width="44" Height="44" HorizontalAlignment="Left" RenderOptions.BitmapScalingMode="HighQuality"/>
                         <TextBlock Text="ГОСТИНИЦА" Foreground="#E8EEF9" FontSize="24" FontWeight="Bold" Margin="0,22,0,0"/>
                         <TextBlock Text="информационная система управления отелем" Foreground="#8FA3BF" FontSize="12.5" Margin="0,8,0,0" TextWrapping="Wrap" LineHeight="19"/>
                     </StackPanel>
@@ -148,7 +146,7 @@
                     </StackPanel>
 
                     <StackPanel Grid.Row="2">
-                        <TextBlock Text="Версия 2.0.1" Foreground="#E8EEF9" FontSize="11.5" FontWeight="SemiBold"/>
+                        <TextBlock Text="Версия 2.0.2" Foreground="#E8EEF9" FontSize="11.5" FontWeight="SemiBold"/>
                         <TextBlock Text="WPF · Entity Framework 6 · MS SQL Server" Foreground="#8FA3BF" FontSize="10.5" Margin="0,4,0,0"/>
                     </StackPanel>
                 </Grid>

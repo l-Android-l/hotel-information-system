@@ -1,7 +1,7 @@
 <Window x:Class="Гостиница.RefEditor"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Справочник" Height="292" Width="480" Icon="app.ico"
+        Title="Справочник" SizeToContent="Height" Width="480" Icon="app.ico"
         WindowStartupLocation="CenterOwner" ResizeMode="NoResize" ShowInTaskbar="False"
         Background="{DynamicResource BackgroundBrush}" Foreground="{DynamicResource HeaderBrush}"
         FontFamily="Segoe UI" FontSize="13">
