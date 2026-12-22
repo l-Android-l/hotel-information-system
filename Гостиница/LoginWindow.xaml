@@ -146,7 +146,7 @@
                     </StackPanel>
 
                     <StackPanel Grid.Row="2">
-                        <TextBlock Text="Версия 2.0.2" Foreground="#E8EEF9" FontSize="11.5" FontWeight="SemiBold"/>
+                        <TextBlock Text="Версия 2.0.3" Foreground="#E8EEF9" FontSize="11.5" FontWeight="SemiBold"/>
                         <TextBlock Text="WPF · Entity Framework 6 · MS SQL Server" Foreground="#8FA3BF" FontSize="10.5" Margin="0,4,0,0"/>
                     </StackPanel>
                 </Grid>

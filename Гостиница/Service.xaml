@@ -367,7 +367,7 @@
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition x:Name="UserAvatarColumn" Width="34"/>
-                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition x:Name="UserInfoColumn" Width="*"/>
                         </Grid.ColumnDefinitions>
                         <Border x:Name="UserAvatar" Width="32" Height="32" CornerRadius="16" Background="#24385A" VerticalAlignment="Center" HorizontalAlignment="Center">
                             <Grid>
@@ -543,7 +543,7 @@
                                 <TextBlock DockPanel.Dock="Top" Text="БРОНИ НА СЕГОДНЯ" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource MutedBrush}" Margin="0,0,0,8"/>
                                 <Grid>
                                     <TextBlock x:Name="TodayEmpty" Text="На сегодня заездов и выездов нет." FontSize="12" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Top" Visibility="Collapsed"/>
-                                    <DataGrid x:Name="TodayGrid" Style="{StaticResource DataTable}" IsHitTestVisible="False">
+                                    <DataGrid x:Name="TodayGrid" Style="{StaticResource DataTable}" IsHitTestVisible="False" Visibility="Collapsed">
                                         <DataGrid.Columns>
                                             <DataGridTextColumn Header="ГОСТЬ" Binding="{Binding GuestName}" Width="*"/>
                                             <DataGridTextColumn Header="№" Binding="{Binding RoomNumber}" Width="56"/>

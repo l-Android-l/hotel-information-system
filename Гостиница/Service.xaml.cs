@@ -77,7 +77,7 @@ namespace Гостиница
             UpdateSidebarUser();
             ApplyAccess();
             TodayText.Text = Capitalize(DateTime.Now.ToString("dddd, d MMMM", CultureInfo.GetCultureInfo("ru-RU")));
-            AboutText.Text = "ИС «Гостиница» · версия 2.0.2 · WPF, Entity Framework 6, MS SQL Server";
+            AboutText.Text = "ИС «Гостиница» · версия 2.0.3 · WPF, Entity Framework 6, MS SQL Server";
             loaded = true;
 
             LoadData();
@@ -206,6 +206,7 @@ namespace Гостиница
             BrandCollapsed.Visibility = collapsed ? Visibility.Visible : Visibility.Collapsed;
             UserInfoPanel.Visibility = collapsed ? Visibility.Collapsed : Visibility.Visible;
             UserAvatarColumn.Width = collapsed ? new GridLength(1, GridUnitType.Star) : new GridLength(34);
+            UserInfoColumn.Width = collapsed ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
             SidebarFooter.Margin = collapsed ? new Thickness(10, 12, 10, 10) : new Thickness(14, 12, 14, 10);
             SidebarFooter.Padding = collapsed ? new Thickness(0, 10, 0, 10) : new Thickness(8, 12, 8, 8);
             foreach (var pair in NavButtons()) Nav.SetCollapsed(pair.Value, collapsed);
@@ -445,7 +446,9 @@ namespace Гостиница
                                 (b.CheckIn.Date == today || b.CheckOut.Date == today))
                     .ToList();
                 TodayGrid.ItemsSource = agenda;
-                TodayEmpty.Visibility = agenda.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+                bool hasToday = agenda.Count > 0;
+                TodayGrid.Visibility = hasToday ? Visibility.Visible : Visibility.Collapsed;
+                TodayEmpty.Visibility = hasToday ? Visibility.Collapsed : Visibility.Visible;
             }
             catch (Exception ex)
             {
